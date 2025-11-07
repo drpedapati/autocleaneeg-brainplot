@@ -1,14 +1,6 @@
-Step 1: Load and Inspect Epochs File
-================================================================================
-
-Data structure: 66 epochs × 68 channels × 2,700 time points
-Units: pA·m² (picoamperes × square meters)
+Epochs: 66
+Channels: 68
+Time points: 2700
 Sample rate: 250.0 Hz
-Duration per epoch: 10.80 seconds
-Total duration: 712.54 seconds (11.88 minutes)
-Time range per epoch: 0.000 s to 10.796 s
+Duration per epoch: 10.80s
 Amplitude range: [-5.36e-10, 6.23e-10] pA·m²
-Mean amplitude: 1.43e-17 pA·m²
-Std deviation: 1.70e-11 pA·m²
-Number of channels: 68
-Channel names: bankssts-lh, bankssts-rh, caudalanteriorcingulate-lh, caudalanteriorcingulate-rh, caudalmiddlefrontal-lh, caudalmiddlefrontal-rh, cuneus-lh, cuneus-rh, entorhinal-lh, entorhinal-rh, frontalpole-lh, frontalpole-rh, fusiform-lh, fusiform-rh, inferiorparietal-lh, inferiorparietal-rh, inferiortemporal-lh, inferiortemporal-rh, insula-lh, insula-rh, isthmuscingulate-lh, isthmuscingulate-rh, lateraloccipital-lh, lateraloccipital-rh, lateralorbitofrontal-lh, lateralorbitofrontal-rh, lingual-lh, lingual-rh, medialorbitofrontal-lh, medialorbitofrontal-rh, middletemporal-lh, middletemporal-rh, paracentral-lh, paracentral-rh, parahippocampal-lh, parahippocampal-rh, parsopercularis-lh, parsopercularis-rh, parsorbitalis-lh, parsorbitalis-rh, parstriangularis-lh, parstriangularis-rh, pericalcarine-lh, pericalcarine-rh, postcentral-lh, postcentral-rh, posteriorcingulate-lh, posteriorcingulate-rh, precentral-lh, precentral-rh, precuneus-lh, precuneus-rh, rostralanteriorcingulate-lh, rostralanteriorcingulate-rh, rostralmiddlefrontal-lh, rostralmiddlefrontal-rh, superiorfrontal-lh, superiorfrontal-rh, superiorparietal-lh, superiorparietal-rh, superiortemporal-lh, superiortemporal-rh, supramarginal-lh, supramarginal-rh, temporalpole-lh, temporalpole-rh, transversetemporal-lh, transversetemporal-rh
