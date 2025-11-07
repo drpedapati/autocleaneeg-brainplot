@@ -1,0 +1,5 @@
+Epoch length: 2.0s
+Number of epochs: 356
+Expected epochs: ~356
+All same length: True
+Time continuity: True
