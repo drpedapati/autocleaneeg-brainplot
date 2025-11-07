@@ -1,0 +1,105 @@
+# Large data files
+*.set
+*.h5
+*.hdf5
+*.mat
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.feather
+*.parquet
+*.arrow
+
+# Large binary files
+*.bin
+*.dat
+*.raw
+*.img
+*.nii
+*.nii.gz
+
+# Archives
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Large log files
+*.log
+*.out
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+
+# Generated images and visualizations
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.pdf
+*.svg
+*.eps
+
+# Model files
+*.pt
+*.pth
+*.ckpt
+*.pb
+
+# Output directories
+output/
+results/
+models/
+data/processed/
+exploratory/*/output/
+exploratory/*/results/
+exploratory/*/plots/
+exploratory/*/figures/
+
+# CSV/TSV data files (often large)
+*.csv
+*.tsv
+*.xlsx
+*.xls
