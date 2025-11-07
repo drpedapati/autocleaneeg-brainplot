@@ -107,3 +107,4 @@ exploratory/*/figures/
 !exploratory/*_channels.csv
 !exploratory/*_metadata.csv
 !exploratory/*_atlas_reference.csv
+!exploratory/*_sample.csv

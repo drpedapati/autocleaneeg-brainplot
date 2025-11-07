@@ -25,3 +25,17 @@ Segment continuous data into fixed-length epochs.
 Visualize all channels for two epochs.
 - Plots all 68 channels for epochs 0 and 1
 - Output: `004_two_segments.png`
+
+### 005_export_channels.py
+Export channel names to CSV with parsed hemisphere and region info.
+- Output: `005_channels.csv`
+
+### 006_dk_atlas_reference.py
+Create DK Atlas reference with full names, short names, and channel names.
+- Output: `006_dk_atlas_reference.csv`
+
+### 007_compute_psd.py
+Compute power spectral density per label per epoch (1-40 Hz).
+- Long format: 179,520 rows (66 epochs × 68 channels × 40 frequencies)
+- Output: `007_psd_long.parquet` (1.65 MB)
+- Sample verification: `007_psd_sample.csv` (first 30 rows)
