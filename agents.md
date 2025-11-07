@@ -37,6 +37,24 @@
    – Ensure all generated outputs that are large or binary are excluded from git tracking.
    – Review `.gitignore` before each commit to prevent accidentally committing large files.
 
+8. **Python execution with UV**
+   – All Python scripts MUST be executed using UV, not base Python, conda, or any other Python environment.
+   – Use `uv run` to execute scripts: `uv run exploratory/001_script.py`
+   – Never use `python`, `python3`, `conda run python`, or similar commands.
+   – UV handles dependency management and virtual environment isolation automatically.
+
+9. **Script conciseness**
+   – Keep scripts concise and focused for better human-level code review and checking.
+   – Avoid overly verbose code or excessive comments.
+   – Prefer clear, direct implementations over lengthy explanations in code.
+   – Each script should have a single, clear purpose.
+
+10. **Code quality**
+    – Write clean, readable code following Python best practices.
+    – Use meaningful variable names and maintain consistent style.
+    – Keep functions focused and avoid unnecessary complexity.
+    – Ensure code is maintainable and reviewable by humans.
+
 ---
 
 Use this pre-hook as a standing directive before any script creation or modification.
