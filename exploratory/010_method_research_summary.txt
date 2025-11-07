@@ -1,0 +1,94 @@
+Research Summary: Best Method for DK Atlas Visualization
+=========================================================
+
+COMPARISON OF METHODS:
+======================
+
+1. NILEARN (Current Approach)
+   ✅ Pros:
+      - Works headless (no GUI required)
+      - Static image output (perfect for batch processing)
+      - Good documentation
+      - plot_surf_stat_map() handles surface rendering
+      - Can use fsaverage5 for speed while maintaining quality
+   
+   ❌ Cons:
+      - Slower for full fsaverage resolution (~75s)
+      - Requires manual annotation loading
+      - Less optimized for atlas-level data
+
+2. MNE-PYTHON Brain Class
+   ✅ Pros:
+      - Native FreeSurfer integration
+      - Built for neuroimaging visualization
+      - Better performance for surface rendering
+      - add_annotation() method for atlas overlays
+      - Designed for atlas-level data
+   
+   ❌ Cons:
+      - Requires GUI backend (pyvistaqt or ipywidgets)
+      - Not suitable for headless/batch processing
+      - More complex setup
+      - Interactive by default (though can save screenshots)
+
+3. MNE plot_source_estimates
+   ✅ Pros:
+      - Can create SourceEstimate from atlas data
+      - Supports static output
+      - Good for MNE workflows
+   
+   ❌ Cons:
+      - Still requires GUI backend for 3D
+      - More complex API
+      - Overkill for simple atlas visualization
+
+4. DIRECT FREESURFER TOOLS
+   ✅ Pros:
+      - Native FreeSurfer (tksurfer, freeview)
+      - Best quality
+   
+   ❌ Cons:
+      - Not programmatic
+      - Manual process
+      - Not suitable for automation
+
+RECOMMENDATION:
+===============
+For STATIC IMAGE OUTPUT (batch processing, automation):
+→ NILEARN is the BEST choice
+
+Reasons:
+1. Only method that works headless (no GUI)
+2. Designed for static image output
+3. Good enough performance with optimizations
+4. Simple API for atlas-level data
+5. Widely used in neuroimaging community
+
+For INTERACTIVE visualization:
+→ MNE Brain would be better (but requires GUI setup)
+
+OPTIMIZATION STRATEGY:
+======================
+Current nilearn approach is correct, but we can optimize:
+
+1. ✅ Use fsaverage (full resolution) - preserves whole regions
+2. ✅ Atlas-level mapping (1 value per region) - correct approach
+3. ✅ Vectorized numpy operations - fast mapping
+4. ⚠️ Plotting is slow (~75s) but necessary for quality
+5. 💡 Consider: Lower DPI further, or use fsaverage5 with proper region mapping
+
+ALTERNATIVE: Use fsaverage5 with proper annotation mapping
+- Load fsaverage5 annotations (if available)
+- Map regions at fsaverage5 resolution
+- Much faster while preserving regions
+
+CONCLUSION:
+===========
+Nilearn is the RIGHT choice for static atlas visualization.
+The current approach is correct - we just need to ensure:
+1. Using full fsaverage (preserves whole regions) ✓
+2. Atlas-level mapping (1 value per region) ✓
+3. Vectorized operations (fast) ✓
+
+The ~75s plotting time is acceptable for correct visualization.
+If speed is critical, we could explore fsaverage5 annotations.

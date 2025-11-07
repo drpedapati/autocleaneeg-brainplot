@@ -81,6 +81,9 @@ build/
 *.pdf
 *.svg
 *.eps
+# Exception: SVG templates in package
+!autocleaneeg_brainplot_package/**/*.svg
+!autocleaneeg_brainplot_package/autocleaneeg_brainplot/atlases/*.svg
 
 # Model files
 *.pt
@@ -108,3 +111,8 @@ exploratory/*/figures/
 !exploratory/*_metadata.csv
 !exploratory/*_atlas_reference.csv
 !exploratory/*_sample.csv
+exploratory/.cache/
+
+# Cloned repositories
+Simple-Brain-Plot/
+exploratory/simple_brain_plot/

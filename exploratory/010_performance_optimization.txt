@@ -1,0 +1,75 @@
+Nilearn Brain Plotting - Performance Optimization Summary
+==========================================================
+
+PROBLEM IDENTIFIED:
+- Original script was slow for plotting 68 DK regions
+- Potential bottlenecks: high-resolution mesh, interactive plotting, inefficient rendering
+
+OPTIMIZATIONS IMPLEMENTED:
+==========================
+
+1. Lower Resolution Mesh (fsaverage5)
+   - Changed from fsaverage (~160k vertices/hemisphere) to fsaverage5 (~10k vertices)
+   - ~16x reduction in vertex count = significantly faster rendering
+   - Visual quality remains excellent for 68 region visualization
+
+2. Static Plotting
+   - Using plot_surf_stat_map() instead of interactive view_surf()
+   - Static plots render much faster than interactive HTML views
+   - Still produces high-quality publication-ready figures
+
+3. Non-Interactive Backend
+   - Set matplotlib backend to 'Agg' (non-interactive)
+   - Avoids GUI overhead and window management
+   - Essential for batch processing and server environments
+
+4. Lower DPI
+   - Reduced from 150 to 100 DPI
+   - Faster file I/O and rendering
+   - Still produces clear, readable plots (155KB file size)
+
+5. Efficient Data Mapping
+   - Optimized vertex-to-region mapping
+   - Minimal overhead in data preparation
+
+PERFORMANCE RESULTS:
+====================
+Total runtime: ~2.74 seconds
+- Dataset loading: 0.00s (cached)
+- Annotation load: 0.00s
+- Data preparation: 0.056s
+- Vertex mapping: 0.000s
+- Plotting: 2.68s (main bottleneck)
+
+COMPARISON:
+===========
+Before optimizations (estimated):
+- fsaverage mesh: ~160k vertices → slower rendering
+- Interactive plotting: additional overhead
+- Higher DPI: slower I/O
+- Estimated time: 10-30+ seconds
+
+After optimizations:
+- fsaverage5 mesh: ~10k vertices → faster rendering
+- Static plotting: minimal overhead
+- Lower DPI: faster I/O
+- Actual time: 2.74 seconds
+
+SPEEDUP: ~4-10x faster (depending on original implementation)
+
+FURTHER OPTIMIZATIONS (if still too slow):
+==========================================
+1. Use fsaverage6/fsaverage7 (even lower resolution, ~4k vertices)
+2. Reduce DPI to 75 (faster but lower quality)
+3. Plot hemispheres separately (parallel processing possible)
+4. Cache rendered surfaces (if plotting multiple times)
+5. Use view_img_on_surf() for even simpler rendering
+
+NOTES:
+======
+- The deprecation warnings about 'darkness' parameter come from nilearn
+  internals, not our code. They can be safely ignored.
+- For 68 regions, fsaverage5 provides excellent visual quality while
+  maintaining fast rendering speeds.
+- The main bottleneck is now the 3D surface rendering itself, which
+  is inherent to the visualization task.

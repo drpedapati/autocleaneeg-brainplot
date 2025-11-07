@@ -1,0 +1,15 @@
+Nilearn Brain Plotting Investigation
+==================================================
+
+Surface dataset available: True
+Left pial surface: /Users/ernie/nilearn_data/fsaverage/pial_left.gii.gz
+Right pial surface: /Users/ernie/nilearn_data/fsaverage/pial_right.gii.gz
+
+Simulated data shape:
+  Left hemisphere: 34 regions
+  Right hemisphere: 34 regions
+
+Next steps:
+  1. Load DK atlas annotation files
+  2. Map simulated data to surface vertices
+  3. Use nilearn.plotting.view_surf() or plot_surf_stat_map()

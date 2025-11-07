@@ -1,0 +1,63 @@
+Single Epoch Alpha Power Visualization
+========================================
+
+SCRIPT: exploratory/010_nilearn_brain_plot.py
+
+PURPOSE:
+--------
+Plot alpha relative power for a single epoch mapped to 68 DK (Desikan-Killiany) 
+atlas regions on brain surface visualization.
+
+USAGE:
+------
+  uv run exploratory/010_nilearn_brain_plot.py [epoch_number]
+  
+  Examples:
+    uv run exploratory/010_nilearn_brain_plot.py 0    # Plot epoch 0
+    uv run exploratory/010_nilearn_brain_plot.py 5    # Plot epoch 5
+    uv run exploratory/010_nilearn_brain_plot.py       # Defaults to epoch 0
+
+OUTPUT:
+-------
+  - File: exploratory/010_brain_plot_epoch_XXX.png
+  - Format: PNG image with left and right hemisphere views
+  - Resolution: 100 DPI (optimized for speed)
+  - Size: ~150-155 KB per image
+
+DATA SOURCE:
+-----------
+  - Input: exploratory/008_alpha_relative_power.parquet
+  - Contains: alpha_relative_power per epoch per channel (68 channels)
+  - Alpha band: 8-13 Hz relative to total power (1-40 Hz)
+
+VISUALIZATION DETAILS:
+----------------------
+  - Surface mesh: fsaverage5 (~10k vertices per hemisphere)
+  - Colormap: YlOrRd (Yellow-Orange-Red)
+  - Value range: 0.0 - 0.5 (alpha relative power)
+  - Views: Lateral view for both hemispheres
+  - ROIs: 68 DK atlas regions (34 per hemisphere)
+
+PERFORMANCE:
+------------
+  - Total runtime: ~3-4 seconds per epoch
+  - Plotting: ~3 seconds (main bottleneck)
+  - Data loading: <0.1 seconds
+  - Optimized for speed with fsaverage5 mesh
+
+EXAMPLE OUTPUT:
+---------------
+Epoch 0:
+  - Left hemisphere: [0.081, 0.247] alpha power range
+  - Right hemisphere: [0.064, 0.291] alpha power range
+
+Epoch 5:
+  - Left hemisphere: [0.061, 0.141] alpha power range  
+  - Right hemisphere: [0.073, 0.200] alpha power range
+
+NOTES:
+------
+- Different epochs show different alpha power distributions
+- Posterior regions typically show higher alpha power
+- The visualization maps each of the 68 DK regions to brain surface
+- Region-to-vertex mapping uses simplified approach (annotations not available)

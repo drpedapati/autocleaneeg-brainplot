@@ -1,0 +1,59 @@
+Simple-Brain-Plot Investigation Results
+==========================================
+
+LIBRARY: Simple-Brain-Plot (https://github.com/dutchconnectomelab/Simple-Brain-Plot)
+LANGUAGE: MATLAB
+OUTPUT: SVG files (vector graphics, line-art style)
+
+KEY FINDINGS:
+=============
+
+1. Architecture:
+   - Uses SVG templates (pre-drawn brain outlines)
+   - Modifies fill colors of path elements
+   - Much simpler than 3D rendering
+   - Outputs scalable vector graphics (SVG)
+
+2. SVG Template Analysis:
+   - Downloaded: aparc_template.svg
+   - Contains 561 path elements
+   - Path IDs follow pattern: "ctx-lh-{region_name}_{number}"
+   - Example IDs: "ctx-lh-lateraloccipital_24", "ctx-lh-inferiorparietal_33"
+   - All paths initially have fill="#ffffff" (white)
+
+3. Feasibility for Python Port:
+   ✅ SVG templates are accessible
+   ✅ Python can parse/modify SVG (xml.etree.ElementTree)
+   ✅ Path IDs contain region names
+   ✅ Color mapping logic should be straightforward
+   ⚠️ Need to map DK region names to SVG path IDs
+   ⚠️ Need to understand color interpolation
+   ⚠️ Requires reverse-engineering MATLAB code
+
+4. Advantages over nilearn:
+   + SVG output (vector, scalable, smaller files)
+   + Much faster (no 3D rendering, just color changes)
+   + Simpler visualization (line-art style)
+   + Designed specifically for atlas visualization
+
+5. Disadvantages:
+   - MATLAB library (not Python-native)
+   - Requires reverse-engineering
+   - Development effort needed
+   - May not match exact MATLAB output
+
+PERFORMANCE ESTIMATE:
+=====================
+If Python port is successful:
+- Expected speed: <1s (vs nilearn's ~60-67s)
+- Output: SVG (vector) vs PNG (raster)
+- File size: Much smaller (SVG is text-based)
+
+RECOMMENDATION:
+===============
+1. Short-term: Stick with nilearn (already working)
+2. Medium-term: Consider Python port if speed is critical
+3. Long-term: Python port could be valuable project
+
+The SVG approach is promising and could provide significant
+speedup, but requires development effort to implement correctly.
