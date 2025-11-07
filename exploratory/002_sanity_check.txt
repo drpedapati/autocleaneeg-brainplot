@@ -1,0 +1,5 @@
+Duration check: PASS
+Amplitude scale check: PASS
+NaN check: PASS
+Zero channels: 0
+Clipping check: PASS
