@@ -39,3 +39,10 @@ Compute power spectral density per label per epoch (1-40 Hz).
 - Long format: 179,520 rows (66 epochs × 68 channels × 40 frequencies)
 - Output: `007_psd_long.parquet` (1.65 MB)
 - Sample verification: `007_psd_sample.csv` (first 30 rows)
+
+### 008_alpha_relative_power.py
+Extract alpha band relative power per epoch per channel.
+- Equation: alpha_relative = sum(PSD[8-13 Hz]) / sum(PSD[1-40 Hz])
+- Output: `008_alpha_relative_power.parquet` (4,488 rows: 66 epochs × 68 channels)
+- Sanity checks: relative power [0,1] ✓, posterior > frontal alpha ✓
+- Sample verification: `008_alpha_sample.csv`
