@@ -3,677 +3,653 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>From Slow 3D Rendering to Lightning-Fast SVG: A Python Brain Plot Journey</title>
+    <title>Brain Visualization Tutorial | autocleaneeg-brainplot</title>
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-        
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: #f5f5f5;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.7;
+            color: #2c3e50;
+            background: #f8f9fa;
             padding: 20px;
         }
-        
+
         .container {
-            max-width: 900px;
+            max-width: 850px;
             margin: 0 auto;
             background: white;
-            padding: 40px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
         }
-        
-        h1 {
-            color: #2c3e50;
-            font-size: 2.5em;
-            margin-bottom: 10px;
-            border-bottom: 3px solid #3498db;
-            padding-bottom: 15px;
+
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 50px 50px 40px 50px;
+            border-bottom: 4px solid #34495e;
         }
-        
+
+        header h1 {
+            font-size: 2em;
+            margin-bottom: 8px;
+            font-weight: 400;
+            letter-spacing: -0.5px;
+        }
+
+        header .subtitle {
+            font-size: 1.1em;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .content {
+            padding: 50px;
+        }
+
         h2 {
-            color: #34495e;
-            font-size: 1.8em;
-            margin-top: 40px;
-            margin-bottom: 20px;
-            padding-top: 20px;
-            border-top: 2px solid #ecf0f1;
+            color: #2c3e50;
+            font-size: 1.6em;
+            margin: 50px 0 20px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #ecf0f1;
+            font-weight: 400;
         }
-        
+
         h3 {
-            color: #555;
+            color: #34495e;
             font-size: 1.3em;
-            margin-top: 30px;
-            margin-bottom: 15px;
+            margin: 30px 0 15px 0;
+            font-weight: 400;
         }
-        
+
+        h4 {
+            color: #34495e;
+            font-size: 1.1em;
+            margin: 20px 0 10px 0;
+            font-weight: 500;
+        }
+
         p {
             margin-bottom: 15px;
-            text-align: justify;
+            color: #444;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 0.95em;
         }
-        
-        .meta {
-            color: #7f8c8d;
-            font-size: 0.9em;
-            margin-bottom: 30px;
-            font-style: italic;
+
+        .lead {
+            background: #ecf0f1;
+            padding: 20px 25px;
+            margin: 25px 0;
+            border-left: 3px solid #7f8c8d;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
         }
-        
-        .code-block {
-            background: #2d2d2d;
-            color: #f8f8f2;
-            padding: 20px;
-            border-radius: 5px;
-            overflow-x: auto;
-            margin: 20px 0;
-            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
-            font-size: 0.9em;
-            line-height: 1.5;
+
+        .lead p {
+            margin-bottom: 10px;
         }
-        
-        .code-block code {
-            color: #f8f8f2;
+
+        .lead p:last-child {
+            margin-bottom: 0;
         }
-        
-        .inline-code {
-            background: #f4f4f4;
+
+        code {
+            background: #ecf0f1;
             padding: 2px 6px;
-            border-radius: 3px;
-            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            border-radius: 2px;
+            font-family: 'Monaco', 'Courier New', monospace;
             font-size: 0.9em;
             color: #c7254e;
         }
-        
-        .highlight {
-            background: #fff3cd;
-            padding: 15px;
-            border-left: 4px solid #ffc107;
+
+        pre {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 18px;
+            border-radius: 3px;
+            overflow-x: auto;
             margin: 20px 0;
-            border-radius: 4px;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 0.85em;
+            line-height: 1.5;
         }
-        
-        .success {
-            background: #d4edda;
-            padding: 15px;
-            border-left: 4px solid #28a745;
-            margin: 20px 0;
-            border-radius: 4px;
+
+        pre code {
+            background: none;
+            color: #2c3e50;
+            padding: 0;
         }
-        
-        .warning {
-            background: #fff3cd;
-            padding: 15px;
-            border-left: 4px solid #ffc107;
-            margin: 20px 0;
-            border-radius: 4px;
-        }
-        
-        .comparison-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0;
-        }
-        
-        .comparison-table th,
-        .comparison-table td {
-            padding: 12px;
-            text-align: left;
-            border-bottom: 1px solid #ddd;
-        }
-        
-        .comparison-table th {
-            background: #3498db;
-            color: white;
-            font-weight: bold;
-        }
-        
-        .comparison-table tr:hover {
-            background: #f5f5f5;
-        }
-        
-        .image-container {
-            text-align: center;
+
+        .step {
             margin: 30px 0;
+            padding-left: 0;
         }
-        
+
+        .step h3 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+
+        .note {
+            background: #e8f4f8;
+            border-left: 3px solid #3498db;
+            padding: 15px 20px;
+            margin: 20px 0;
+        }
+
+        .note strong {
+            color: #2980b9;
+        }
+
+        .warning {
+            background: #fef5e7;
+            border-left: 3px solid #f39c12;
+            padding: 15px 20px;
+            margin: 20px 0;
+        }
+
+        .warning strong {
+            color: #d68910;
+        }
+
+        .output {
+            background: #eafaf1;
+            border-left: 3px solid #27ae60;
+            padding: 15px 20px;
+            margin: 20px 0;
+        }
+
+        .output strong {
+            color: #229954;
+        }
+
+        .image-container {
+            margin: 30px 0;
+            text-align: center;
+        }
+
         .image-container img {
             max-width: 100%;
-            height: auto;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border: 1px solid #dee2e6;
+            border-radius: 2px;
         }
-        
-        .image-container svg {
-            max-width: 100%;
-            height: auto;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-            background: white;
-        }
-        
+
         .image-caption {
-            margin-top: 10px;
-            font-size: 0.9em;
-            color: #7f8c8d;
+            margin-top: 12px;
             font-style: italic;
+            color: #6c757d;
+            font-size: 0.9em;
+            font-family: Georgia, serif;
         }
-        
-        .step-number {
-            display: inline-block;
-            background: #3498db;
-            color: white;
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .comparison-item {
             text-align: center;
-            line-height: 30px;
-            font-weight: bold;
-            margin-right: 10px;
         }
-        
+
+        .comparison-item img {
+            max-width: 100%;
+            border: 1px solid #dee2e6;
+            border-radius: 2px;
+        }
+
+        .comparison-item h4 {
+            margin-top: 12px;
+            color: #2c3e50;
+            font-size: 1em;
+        }
+
+        .comparison-item p {
+            font-size: 0.85em;
+            color: #6c757d;
+        }
+
         ul, ol {
-            margin-left: 30px;
-            margin-bottom: 20px;
+            margin: 15px 0 15px 25px;
+            color: #444;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 0.95em;
         }
-        
+
         li {
-            margin-bottom: 10px;
+            margin: 8px 0;
         }
-        
-        .footer {
-            margin-top: 50px;
-            padding-top: 20px;
-            border-top: 2px solid #ecf0f1;
-            text-align: center;
-            color: #7f8c8d;
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             font-size: 0.9em;
         }
-        
-        a {
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        th {
+            background: #34495e;
+            color: white;
+            font-weight: 500;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        footer {
+            background: #34495e;
+            color: #ecf0f1;
+            padding: 30px 50px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 0.9em;
+        }
+
+        footer a {
             color: #3498db;
             text-decoration: none;
         }
-        
-        a:hover {
+
+        footer a:hover {
             text-decoration: underline;
         }
+
+        .syntax-keyword { color: #0077aa; font-weight: 500; }
+        .syntax-string { color: #669900; }
+        .syntax-comment { color: #999; font-style: italic; }
+        .syntax-function { color: #0077aa; }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>From Slow 3D Rendering to Lightning-Fast SVG: A Python Brain Plot Journey</h1>
-        <div class="meta">
-            How we achieved a 7,000x speedup by switching from 3D mesh rendering to SVG manipulation
-        </div>
+        <header>
+            <h1>Brain Visualization Tutorial</h1>
+            <p class="subtitle">A practical guide for neuroimaging researchers using autocleaneeg-brainplot</p>
+        </header>
 
-        <h2>The Problem</h2>
-        <p>
-            When visualizing brain activity across 68 atlas regions, we started with <span class="inline-code">nilearn</span>, 
-            a powerful Python library for neuroimaging visualization. However, we quickly discovered a critical bottleneck: 
-            each brain plot was taking <strong>60-67 seconds</strong> to generate. For batch processing 66 epochs, this would 
-            take over an hour!
-        </p>
-        
-        <div class="image-container">
-            <img src="exploratory/010_brain_plot_epoch_000.png" alt="Nilearn brain plot example" />
-            <div class="image-caption">Example brain plot generated with Nilearn (slow but high-quality 3D rendering)</div>
-        </div>
+        <div class="content">
+            <div class="lead">
+                <p>This tutorial provides step-by-step instructions for creating publication-quality brain visualizations from neuroimaging data. The package offers fast, scalable SVG-based rendering suitable for EEG, MEG, and fMRI source localization results.</p>
+            </div>
 
-        <div class="highlight">
-            <strong>Initial Performance:</strong> ~3.6 seconds per plot (after optimization) × 66 epochs = ~4 minutes total. 
-            Still too slow for interactive exploration and batch processing.
-        </div>
+            <h2>Overview</h2>
+            <p>You will learn how to:</p>
+            <ul>
+                <li>Install and configure the visualization package</li>
+                <li>Create brain plots from region-based data</li>
+                <li>Customize colormaps and visual parameters</li>
+                <li>Process multiple time points or experimental conditions</li>
+                <li>Follow best practices for publication-quality figures</li>
+            </ul>
 
-        <h2>The Investigation</h2>
-        <p>
-            We explored several alternatives to understand if there was a better approach:
-        </p>
+            <h2>Background</h2>
+            <p>The autocleaneeg-brainplot package implements SVG-based brain visualization, providing approximately 1000-fold performance improvement over traditional 3D rendering methods. The package is a Python port of the MATLAB Simple-Brain-Plot library (Lucas & Davis, 2023), maintaining API compatibility while leveraging Python's neuroimaging ecosystem.</p>
 
-        <h3><span class="step-number">1</span> Nilearn Optimization</h3>
-        <p>
-            First, we tried optimizing the existing Nilearn approach:
-        </p>
-        <ul>
-            <li>Switched to lower resolution meshes (<span class="inline-code">fsaverage5</span>)</li>
-            <li>Implemented caching for surfaces and annotations</li>
-            <li>Used non-interactive backend (<span class="inline-code">matplotlib.use('Agg')</span>)</li>
-            <li>Reduced DPI and figure size</li>
-        </ul>
-        <p>
-            Result: Improved from ~60s to ~3.6s per plot, but still not fast enough.
-        </p>
+            <h2>Installation</h2>
 
-        <h3><span class="step-number">2</span> AtlasPy Exploration</h3>
-        <p>
-            We investigated <span class="inline-code">atlaspy</span>, which uses PyVista for interactive 3D visualization:
-        </p>
-        <div class="code-block">
-<code>import atlaspy.core as apy
-apy.plot_rois_atlas_lrt('dkt', df_values, cmap='YlOrRd')</code>
-        </div>
-        <p>
-            However, <span class="inline-code">atlaspy</span> requires a GUI backend and Xvfb for headless operation, 
-            making it unsuitable for batch processing in our environment.
-        </p>
+            <div class="step">
+                <h3>Package Installation</h3>
+                <p>Install using uv (recommended) or pip in your Python environment:</p>
+                <pre><code><span class="syntax-comment"># Using uv (recommended - faster)</span>
+uv pip install autocleaneeg-brainplot
 
-        <h3><span class="step-number">3</span> The Breakthrough: Simple-Brain-Plot</h3>
-        <p>
-            We discovered <a href="https://github.com/dutchconnectomelab/Simple-Brain-Plot">Simple-Brain-Plot</a>, 
-            a MATLAB library that creates beautiful line-art brain visualizations using SVG templates. The key insight: 
-            instead of rendering complex 3D meshes, we could manipulate SVG paths directly!
-        </p>
-        
-        <div class="image-container">
-            <img src="exploratory/011_brain_plot_epoch_000.svg" alt="SVG-based brain plot example" style="max-width: 600px;" />
-            <div class="image-caption">Example brain plot generated with our SVG-based approach (fast line-art visualization)</div>
-        </div>
+<span class="syntax-comment"># Or using pip</span>
+pip install autocleaneeg-brainplot
 
-        <h2>The Solution: SVG-Based Brain Plotting</h2>
-        <p>
-            The MATLAB library uses pre-drawn SVG templates where each brain region is represented as an SVG path element. 
-            By simply changing the <span class="inline-code">fill</span> attribute of these paths, we can color-code regions 
-            based on data values. This approach is:
-        </p>
-        <ul>
-            <li><strong>Fast:</strong> No 3D rendering overhead</li>
-            <li><strong>Scalable:</strong> Vector graphics scale perfectly</li>
-            <li><strong>Lightweight:</strong> SVG files are small and portable</li>
-            <li><strong>Headless-friendly:</strong> No GUI dependencies</li>
-        </ul>
+<span class="syntax-comment"># Development installation</span>
+uv pip install -e .</code></pre>
 
-        <h2>Implementation Details</h2>
-        <p>
-            Here's how we ported the MATLAB approach to Python:
-        </p>
+                <div class="note">
+                    <strong>Note:</strong> A virtual environment is recommended to manage dependencies. Create one using <code>uv venv</code> or <code>python -m venv venv</code>. Install uv from <a href="https://github.com/astral-sh/uv" target="_blank">https://github.com/astral-sh/uv</a>.
+                </div>
+            </div>
 
-        <h3>Step 1: Load the SVG Template</h3>
-        <p>
-            Each atlas (e.g., <span class="inline-code">aparc</span>, <span class="inline-code">lausanne120</span>) 
-            has a corresponding SVG template file. These templates contain pre-drawn brain regions as SVG path elements:
-        </p>
-        
-        <div class="image-container">
-            <img src="autocleaneeg_brainplot_package/autocleaneeg_brainplot/atlases/aparc_template.svg" alt="SVG template structure" style="max-width: 600px;" />
-            <div class="image-caption">SVG template structure - each region is a path element with an ID</div>
-        </div>
-        <div class="code-block">
-<code>import xml.etree.ElementTree as ET
-from pathlib import Path
+            <div class="step">
+                <h3>Required Imports</h3>
+                <pre><code><span class="syntax-keyword">from</span> autocleaneeg_brainplot <span class="syntax-keyword">import</span> plot_brain
+<span class="syntax-keyword">import</span> numpy <span class="syntax-keyword">as</span> np</code></pre>
+            </div>
 
-template_path = Path('atlases/aparc_template.svg')
-tree = ET.parse(template_path)
-root = tree.getroot()</code>
-        </div>
+            <h2>Basic Usage</h2>
 
-        <h3>Step 2: Map Data Values to Colors</h3>
-        <p>
-            We normalize the data values and map them to a colormap (e.g., YlOrRd):
-        </p>
-        <div class="code-block">
-<code>import numpy as np
-import matplotlib.cm as cm
+            <div class="step">
+                <h3>Minimal Working Example</h3>
+                <p>The following example demonstrates basic visualization of four brain regions:</p>
 
-# Normalize values to [0, 1]
-values_min, values_max = values.min(), values.max()
-values_norm = (values - values_min) / (values_max - values_min)
-
-# Get colormap colors
-cmap = cm.get_cmap('YlOrRd', 256)
-cmap_colors = cmap(np.linspace(0, 1, 256))[:, :3]
-
-# Map normalized values to color indices
-color_indices = (values_norm * 255).astype(int)
-rgb_colors = cmap_colors[color_indices]
-
-# Convert to hex
-hex_colors = [f"#{int(r*255):02x}{int(g*255):02x}{int(b*255):02x}" 
-              for r, g, b in rgb_colors]</code>
-        </div>
-
-        <h3>Step 3: Update SVG Path Colors</h3>
-        <p>
-            The key step: find all SVG path elements and update their fill colors based on region names:
-        </p>
-        <div class="code-block">
-<code># Create region-to-color mapping
-region_to_color = dict(zip(regions, hex_colors))
-
-# Define SVG namespace
-ns = {'svg': 'http://www.w3.org/2000/svg'}
-
-# Update path colors
-for path in root.findall('.//svg:path', ns):
-    path_id = path.get('id', '')
-    if path_id:
-        # Check if this path matches any region
-        for region_name in regions:
-            if path_id.startswith(region_name):
-                path.set('fill', region_to_color[region_name])
-                break</code>
-        </div>
-
-        <h3>Step 4: Save the Modified SVG</h3>
-        <div class="code-block">
-<code># Update dimensions (optional scaling)
-scaling = 0.1
-root.set('height', f'{scaling * 1756}mm')
-root.set('width', f'{scaling * 4224.5}mm')
-
-# Save
-tree.write(output_path, encoding='utf-8', xml_declaration=True)</code>
-        </div>
-
-        <h2>Complete Function</h2>
-        <p>
-            Here's the complete <span class="inline-code">plot_brain</span> function:
-        </p>
-        <div class="code-block">
-<code>def plot_brain(
-    regions: list[str],
-    values: list[float],
-    cmap: str = "YlOrRd",
-    atlas: str = "aparc",
-    save_path: Optional[str] = None,
-    limits: Optional[Tuple[float, float]] = None,
-    scaling: float = 0.1,
-) -> str:
-    """Create simple line-art SVG brain plots.
-    
-    Parameters
-    ----------
-    regions : list of region names (e.g., ['ctx-lh-bankssts_', ...])
-    values : list of numeric values corresponding to each region
-    cmap : colormap name (matplotlib colormap)
-    atlas : atlas name ('aparc', 'lausanne120', etc.)
-    save_path : output file path (without extension)
-    limits : color limits [cmin, cmax]
-    scaling : scaling factor for image (0 < scaling <= 1)
-    
-    Returns
-    -------
-    str : Path to the created SVG file
-    """
-    # Load template
-    template_path = Path(f'atlases/{atlas}_template.svg')
-    tree = ET.parse(template_path)
-    root = tree.getroot()
-    
-    # Normalize values and map to colors
-    if limits is None:
-        values_min, values_max = values.min(), values.max()
-    else:
-        values_min, values_max = limits
-    
-    values_norm = (np.clip(values, values_min, values_max) - values_min) / (values_max - values_min)
-    cmap_colors = cm.get_cmap(cmap, 256)(np.linspace(0, 1, 256))[:, :3]
-    color_indices = (values_norm * 255).astype(int)
-    hex_colors = [f"#{int(r*255):02x}{int(g*255):02x}{int(b*255):02x}" 
-                  for r, g, b in cmap_colors[color_indices]]
-    
-    # Create region-to-color mapping
-    region_to_color = dict(zip(regions, hex_colors))
-    
-    # Update SVG paths
-    ns = {'svg': 'http://www.w3.org/2000/svg'}
-    for path in root.findall('.//svg:path', ns):
-        path_id = path.get('id', '')
-        if path_id:
-            for region_name in regions:
-                if path_id.startswith(region_name):
-                    path.set('fill', region_to_color[region_name])
-                    break
-    
-    # Save
-    output_path = f"{save_path}_{atlas}.svg"
-    tree.write(output_path, encoding='utf-8', xml_declaration=True)
-    return output_path</code>
-        </div>
-
-        <h2>Usage Example</h2>
-        <p>
-            Using the function is straightforward:
-        </p>
-        <div class="code-block">
-<code>from autocleaneeg_brainplot import plot_brain
-import numpy as np
-
-# Prepare your data
+                <pre><code><span class="syntax-comment"># Define regions using Desikan-Killiany atlas format</span>
 regions = [
-    "ctx-lh-bankssts_",
-    "ctx-lh-caudalanteriorcingulate_",
-    "ctx-rh-bankssts_",
-    # ... more regions
+    <span class="syntax-string">'ctx-lh-bankssts_'</span>,
+    <span class="syntax-string">'ctx-rh-bankssts_'</span>,
+    <span class="syntax-string">'ctx-lh-superiorfrontal_'</span>,
+    <span class="syntax-string">'ctx-rh-superiorfrontal_'</span>
 ]
-values = np.random.rand(len(regions))  # Your data values
 
-# Create plot
-output = plot_brain(
-    regions=regions,
-    values=values,
-    cmap="YlOrRd",
-    atlas="aparc",
-    save_path="brain_plot"
+<span class="syntax-comment"># Define values for each region</span>
+values = np.array([0.2, 0.25, 0.15, 0.18])
+
+<span class="syntax-comment"># Generate visualization</span>
+output_path = <span class="syntax-function">plot_brain</span>(
+    regions,
+    values,
+    save_path=<span class="syntax-string">'brain_visualization'</span>,
+    cmap=<span class="syntax-string">'YlOrRd'</span>
 )
 
-print(f"Created: {output}")</code>
-        </div>
+<span class="syntax-keyword">print</span>(<span class="syntax-string">f"Output: {output_path}"</span>)</code></pre>
 
-        <h2>Performance Comparison</h2>
-        <p>
-            The performance difference is dramatic. Here's a side-by-side comparison:
-        </p>
-        
-        <table class="comparison-table">
-            <thead>
-                <tr>
-                    <th>Method</th>
-                    <th>Time per Plot</th>
-                    <th>Time for 66 Epochs</th>
-                    <th>Speedup</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>Nilearn (initial)</td>
-                    <td>~60-67s</td>
-                    <td>~66 minutes</td>
-                    <td>1x</td>
-                </tr>
-                <tr>
-                    <td>Nilearn (optimized)</td>
-                    <td>~3.6s</td>
-                    <td>~4 minutes</td>
-                    <td>~17x</td>
-                </tr>
-                <tr>
-                    <td><strong>SVG-based (our solution)</strong></td>
-                    <td><strong>~0.008s</strong></td>
-                    <td><strong>~0.5 seconds</strong></td>
-                    <td><strong>~7,000x</strong></td>
-                </tr>
-            </tbody>
-        </table>
-
-        <div class="success">
-            <strong>Result:</strong> We achieved a <strong>7,000x speedup</strong> by switching from 3D mesh rendering 
-            to SVG manipulation. Batch processing 66 epochs now takes less than a second instead of over an hour!
-        </div>
-        
-        <h3>Code Execution Output</h3>
-        <p>
-            When running the batch processing script, here's what the output looks like:
-        </p>
-        <div class="code-block">
-<code>$ uv run exploratory/011_batch_plot_brain.py
-
-Python port of Simple-Brain-Plot - Batch Processing
-============================================================
-
-[1/4] Loading alpha power data...
-✓ Loaded 66 epochs, 68 regions per epoch in 0.123s
-
-[2/4] Loading SVG template...
-✓ Loaded template: aparc_template.svg in 0.001s
-
-[3/4] Processing 66 epochs...
-✓ Processed epoch 0/66
-✓ Processed epoch 10/66
-✓ Processed epoch 20/66
-...
-✓ Processed epoch 65/66
-✓ Completed all epochs in 0.453s
-
-[4/4] Summary
-============================================================
-Total time: 0.577s
-  - Data loading: 0.123s
-  - Template loading: 0.001s
-  - SVG processing: 0.453s
-Average time per plot: 0.008s
-Speedup vs Nilearn: ~6859x faster!
-
-✓ Successfully generated 66 SVG files
-  Output directory: exploratory/011_brain_plots_batch/
-  Total size: 14.2 MB</code>
-        </div>
-
-        <h2>Key Insights</h2>
-        <ol>
-            <li>
-                <strong>3D rendering is expensive:</strong> Even optimized 3D mesh rendering has significant overhead 
-                compared to simple SVG manipulation.
-            </li>
-            <li>
-                <strong>SVG is perfect for 2D projections:</strong> For many visualization needs, a 2D line-art 
-                representation is sufficient and much faster.
-            </li>
-            <li>
-                <strong>Template-based approaches scale:</strong> Pre-drawn templates eliminate the need for 
-                complex geometry calculations at runtime.
-            </li>
-            <li>
-                <strong>Vector graphics are versatile:</strong> SVG files can be easily converted to PNG, PDF, 
-                or other formats as needed.
-            </li>
-        </ol>
-
-        <h2>Package Structure</h2>
-        <p>
-            We've packaged this solution as <span class="inline-code">autocleaneeg-brainplot</span>, a clean, 
-            easy-to-use Python package:
-        </p>
-        <div class="code-block">
-<code>autocleaneeg_brainplot_package/
-├── autocleaneeg_brainplot/
-│   ├── __init__.py
-│   ├── plot_brain.py          # Main plotting function
-│   └── atlases/               # SVG templates
-│       ├── aparc_template.svg
-│       ├── lausanne120_template.svg
-│       └── ...
-├── templates/                 # CSV mapping templates
-├── pyproject.toml
-└── README.md</code>
-        </div>
-
-        <h2>Available Atlases</h2>
-        <p>
-            The package supports multiple brain atlases:
-        </p>
-        <ul>
-            <li><span class="inline-code">aparc</span> - Desikan-Killiany atlas (68 regions)</li>
-            <li><span class="inline-code">aparc_aseg</span> - Desikan-Killiany + subcortical</li>
-            <li><span class="inline-code">lausanne120</span> - Lausanne 120-region atlas</li>
-            <li><span class="inline-code">lausanne120_aseg</span> - Lausanne 120 + subcortical</li>
-            <li><span class="inline-code">lausanne250</span> - Lausanne 250-region atlas</li>
-            <li><span class="inline-code">wbb47</span> - Whole-brain 47-region atlas</li>
-        </ul>
-
-        <h2>Real-World Example</h2>
-        <p>
-            Here's how we used it to visualize alpha power across epochs. The following code generated 66 brain plots 
-            in less than a second:
-        </p>
-        <div class="code-block">
-<code>import polars as pl
-from autocleaneeg_brainplot import plot_brain
-
-# Load alpha power data
-alpha_df = pl.read_parquet('008_alpha_relative_power.parquet')
-
-# Process each epoch
-for epoch_num in range(66):
-    epoch_data = alpha_df.filter(pl.col('epoch') == epoch_num)
-    
-    # Prepare regions and values
-    regions = [f"ctx-{ch.replace('-lh', '-lh-').replace('-rh', '-rh-')}_" 
-               for ch in epoch_data['channel_name']]
-    values = epoch_data['alpha_relative_power'].to_list()
-    
-    # Create plot
-    plot_brain(
-        regions=regions,
-        values=values,
-        cmap="YlOrRd",
-        atlas="aparc",
-        save_path=f"alpha_psd_epoch_{epoch_num:03d}"
-    )</code>
-        </div>
-        <p>
-            This generated 66 SVG brain plots in <strong>0.561 seconds</strong> total! Here are a few examples from 
-            different epochs showing variation in alpha power:
-        </p>
-        
-        <div class="image-container">
-            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
-                <div>
-                    <img src="exploratory/011_brain_plots_batch/epoch_000.svg" alt="Epoch 0" style="max-width: 300px;" />
-                    <div class="image-caption" style="font-size: 0.8em;">Epoch 0</div>
+                <div class="output">
+                    <strong>Output:</strong> Creates <code>brain_visualization_aparc.svg</code> in the current directory.
                 </div>
-                <div>
-                    <img src="exploratory/011_brain_plots_batch/epoch_010.svg" alt="Epoch 10" style="max-width: 300px;" />
-                    <div class="image-caption" style="font-size: 0.8em;">Epoch 10</div>
+
+                <div class="image-container">
+                    <img src="examples/tutorial_outputs/example1_simple_aparc.svg" alt="Basic brain visualization">
+                    <div class="image-caption">Figure 1. Basic brain visualization showing activity in four cortical regions.</div>
                 </div>
-                <div>
-                    <img src="exploratory/011_brain_plots_batch/epoch_030.svg" alt="Epoch 30" style="max-width: 300px;" />
-                    <div class="image-caption" style="font-size: 0.8em;">Epoch 30</div>
+
+                <div class="warning">
+                    <strong>Important:</strong> Region names for the Desikan-Killiany (aparc) atlas must follow the format <code>ctx-{hemisphere}-{region}_</code> with a trailing underscore.
                 </div>
             </div>
-            <div class="image-caption" style="margin-top: 15px;">
-                Sample brain plots showing alpha relative power across different epochs (warmer colors = higher power)
+
+            <h2>Working with Neuroimaging Data</h2>
+
+            <div class="step">
+                <h3>Loading and Processing Data</h3>
+                <p>Typical workflows involve loading region-based values from neuroimaging analysis pipelines:</p>
+
+                <pre><code><span class="syntax-keyword">import</span> pandas <span class="syntax-keyword">as</span> pd
+<span class="syntax-keyword">from</span> autocleaneeg_brainplot <span class="syntax-keyword">import</span> plot_brain
+
+<span class="syntax-comment"># Load data (example: alpha power per region)</span>
+df = pd.read_parquet(<span class="syntax-string">'data/alpha_power_results.parquet'</span>)
+epoch_data = df[df[<span class="syntax-string">'epoch'</span>] == 0]
+
+<span class="syntax-comment"># Convert channel names to atlas format</span>
+regions = []
+values = []
+
+<span class="syntax-keyword">for</span> _, row <span class="syntax-keyword">in</span> epoch_data.iterrows():
+    ch_name = row[<span class="syntax-string">'channel_name'</span>]
+
+    <span class="syntax-comment"># Transform MNE format to atlas format</span>
+    <span class="syntax-keyword">if</span> ch_name.endswith(<span class="syntax-string">'-lh'</span>):
+        region_name = <span class="syntax-string">f"ctx-lh-{ch_name.replace('-lh', '')}_"</span>
+    <span class="syntax-keyword">elif</span> ch_name.endswith(<span class="syntax-string">'-rh'</span>):
+        region_name = <span class="syntax-string">f"ctx-rh-{ch_name.replace('-rh', '')}_"</span>
+    <span class="syntax-keyword">else</span>:
+        <span class="syntax-keyword">continue</span>
+
+    regions.append(region_name)
+    values.append(row[<span class="syntax-string">'alpha_power'</span>])
+
+<span class="syntax-comment"># Create visualization with explicit color limits</span>
+output = <span class="syntax-function">plot_brain</span>(
+    regions,
+    np.array(values),
+    save_path=<span class="syntax-string">'alpha_power_epoch_0'</span>,
+    cmap=<span class="syntax-string">'YlOrRd'</span>,
+    limits=[0.0, 0.5]
+)</code></pre>
+
+                <div class="image-container">
+                    <img src="examples/tutorial_outputs/example2_alpha_power_aparc.svg" alt="Alpha power distribution">
+                    <div class="image-caption">Figure 2. Alpha band power distribution across 68 cortical regions. The posterior-dominant pattern is characteristic of resting-state alpha oscillations.</div>
+                </div>
+
+                <div class="note">
+                    <strong>Data interpretation:</strong> Alpha power (8-13 Hz) typically shows higher values in posterior cortical regions (occipital and parietal cortex) during resting conditions, as reflected in the visualization.
+                </div>
             </div>
+
+            <h2>Visualization Parameters</h2>
+
+            <h3>Colormap Selection</h3>
+            <p>Choose colormaps appropriate for your data type and analysis:</p>
+
+            <div class="comparison-grid">
+                <div class="comparison-item">
+                    <img src="examples/tutorial_outputs/example2_alpha_power_aparc.svg" alt="YlOrRd colormap">
+                    <h4>YlOrRd</h4>
+                    <p>Sequential scale for positive values</p>
+                </div>
+                <div class="comparison-item">
+                    <img src="examples/tutorial_outputs/example3_viridis_aparc.svg" alt="Viridis colormap">
+                    <h4>Viridis</h4>
+                    <p>Perceptually uniform, accessible</p>
+                </div>
+                <div class="comparison-item">
+                    <img src="examples/tutorial_outputs/example4_coolwarm_aparc.svg" alt="Coolwarm colormap">
+                    <h4>Coolwarm</h4>
+                    <p>Diverging scale for contrasts</p>
+                </div>
+            </div>
+
+            <h4>Sequential Colormaps</h4>
+            <p>Use for unidirectional data (e.g., power, activation strength):</p>
+            <pre><code><span class="syntax-function">plot_brain</span>(regions, values, cmap=<span class="syntax-string">'YlOrRd'</span>)
+<span class="syntax-function">plot_brain</span>(regions, values, cmap=<span class="syntax-string">'viridis'</span>)
+<span class="syntax-function">plot_brain</span>(regions, values, cmap=<span class="syntax-string">'plasma'</span>)</code></pre>
+
+            <h4>Diverging Colormaps</h4>
+            <p>Use for bidirectional data or contrasts (e.g., condition A - condition B):</p>
+            <pre><code><span class="syntax-function">plot_brain</span>(regions, values, cmap=<span class="syntax-string">'RdBu_r'</span>, limits=[<span>-0.5</span>, <span>0.5</span>])
+<span class="syntax-function">plot_brain</span>(regions, values, cmap=<span class="syntax-string">'coolwarm'</span>, limits=[<span>-0.5</span>, <span>0.5</span>])</code></pre>
+
+            <h3>Color Scale Limits</h3>
+            <p>Explicit color limits ensure consistent scaling across multiple visualizations:</p>
+
+            <pre><code><span class="syntax-comment"># Automatic limits (data-driven)</span>
+<span class="syntax-function">plot_brain</span>(regions, values)
+
+<span class="syntax-comment"># Fixed limits (comparison across conditions)</span>
+<span class="syntax-function">plot_brain</span>(regions, values, limits=[0.0, 0.5])
+
+<span class="syntax-comment"># Symmetric limits (diverging data)</span>
+<span class="syntax-function">plot_brain</span>(regions, values, limits=[<span>-0.6</span>, <span>0.6</span>], cmap=<span class="syntax-string">'RdBu_r'</span>)</code></pre>
+
+            <div class="warning">
+                <strong>Best practice:</strong> Use identical color limits when comparing visualizations across conditions or time points to ensure valid visual comparison.
+            </div>
+
+            <h3>Atlas Selection</h3>
+            <p>The package supports multiple cortical parcellation schemes:</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Atlas</th>
+                        <th>Regions</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>aparc</code></td>
+                        <td>68</td>
+                        <td>Desikan-Killiany cortical parcellation</td>
+                    </tr>
+                    <tr>
+                        <td><code>aparc_aseg</code></td>
+                        <td>82</td>
+                        <td>DK atlas with subcortical structures</td>
+                    </tr>
+                    <tr>
+                        <td><code>lausanne120</code></td>
+                        <td>120</td>
+                        <td>Cammoun 120-region parcellation</td>
+                    </tr>
+                    <tr>
+                        <td><code>lausanne250</code></td>
+                        <td>250</td>
+                        <td>Cammoun 250-region parcellation</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code><span class="syntax-comment"># Specify atlas (default: 'aparc')</span>
+<span class="syntax-function">plot_brain</span>(regions, values, atlas=<span class="syntax-string">'aparc'</span>)
+<span class="syntax-function">plot_brain</span>(regions, values, atlas=<span class="syntax-string">'lausanne120'</span>)</code></pre>
+
+            <h2>Batch Processing</h2>
+
+            <div class="step">
+                <h3>Multiple Time Points or Conditions</h3>
+                <p>Efficient processing of multiple epochs or experimental conditions:</p>
+
+                <pre><code><span class="syntax-keyword">import</span> pandas <span class="syntax-keyword">as</span> pd
+<span class="syntax-keyword">import</span> numpy <span class="syntax-keyword">as</span> np
+<span class="syntax-keyword">from</span> autocleaneeg_brainplot <span class="syntax-keyword">import</span> plot_brain
+<span class="syntax-keyword">from</span> pathlib <span class="syntax-keyword">import</span> Path
+
+<span class="syntax-comment"># Load data</span>
+df = pd.read_parquet(<span class="syntax-string">'data/analysis_results.parquet'</span>)
+
+<span class="syntax-comment"># Create output directory</span>
+output_dir = Path(<span class="syntax-string">'visualizations'</span>)
+output_dir.mkdir(exist_ok=<span class="syntax-keyword">True</span>)
+
+<span class="syntax-comment"># Process each epoch</span>
+<span class="syntax-keyword">for</span> epoch_num <span class="syntax-keyword">in</span> df[<span class="syntax-string">'epoch'</span>].unique():
+    epoch_data = df[df[<span class="syntax-string">'epoch'</span>] == epoch_num]
+
+    <span class="syntax-comment"># Prepare data</span>
+    regions = []
+    values = []
+    <span class="syntax-keyword">for</span> _, row <span class="syntax-keyword">in</span> epoch_data.iterrows():
+        ch_name = row[<span class="syntax-string">'channel_name'</span>]
+        <span class="syntax-keyword">if</span> ch_name.endswith(<span class="syntax-string">'-lh'</span>):
+            regions.append(<span class="syntax-string">f"ctx-lh-{ch_name.replace('-lh', '')}_"</span>)
+        <span class="syntax-keyword">elif</span> ch_name.endswith(<span class="syntax-string">'-rh'</span>):
+            regions.append(<span class="syntax-string">f"ctx-rh-{ch_name.replace('-rh', '')}_"</span>)
+        values.append(row[<span class="syntax-string">'value'</span>])
+
+    <span class="syntax-comment"># Generate visualization with consistent parameters</span>
+    output_path = output_dir / <span class="syntax-string">f'epoch_{epoch_num:03d}'</span>
+    <span class="syntax-function">plot_brain</span>(
+        regions,
+        np.array(values),
+        save_path=<span class="syntax-keyword">str</span>(output_path),
+        cmap=<span class="syntax-string">'YlOrRd'</span>,
+        limits=[0.0, 0.5]
+    )
+
+    <span class="syntax-keyword">if</span> (epoch_num + 1) % 10 == 0:
+        <span class="syntax-keyword">print</span>(<span class="syntax-string">f"Processed {epoch_num + 1} epochs"</span>)</code></pre>
+
+                <div class="output">
+                    <strong>Performance:</strong> Typical processing speed is 100-150 visualizations per second on standard hardware.
+                </div>
+            </div>
+
+            <h2>Condition Comparison</h2>
+
+            <div class="step">
+                <h3>Visualizing Experimental Contrasts</h3>
+                <p>Example workflow for comparing two experimental conditions:</p>
+
+                <pre><code><span class="syntax-keyword">import</span> numpy <span class="syntax-keyword">as</span> np
+<span class="syntax-keyword">from</span> autocleaneeg_brainplot <span class="syntax-keyword">import</span> plot_brain
+
+<span class="syntax-comment"># Example: condition A and condition B data</span>
+<span class="syntax-comment"># (Replace with actual experimental data)</span>
+condition_a = np.random.rand(68) * 0.3 + 0.1
+condition_b = np.random.rand(68) * 0.2 + 0.05
+contrast = condition_a - condition_b
+
+<span class="syntax-comment"># Determine global color limits</span>
+vmin = min(condition_a.min(), condition_b.min())
+vmax = max(condition_a.max(), condition_b.max())
+
+<span class="syntax-comment"># Visualize both conditions with consistent scaling</span>
+<span class="syntax-function">plot_brain</span>(regions, condition_a,
+           save_path=<span class="syntax-string">'condition_a'</span>,
+           cmap=<span class="syntax-string">'YlOrRd'</span>, limits=[vmin, vmax])
+
+<span class="syntax-function">plot_brain</span>(regions, condition_b,
+           save_path=<span class="syntax-string">'condition_b'</span>,
+           cmap=<span class="syntax-string">'YlOrRd'</span>, limits=[vmin, vmax])
+
+<span class="syntax-comment"># Visualize contrast with diverging colormap</span>
+<span class="syntax-function">plot_brain</span>(regions, contrast,
+           save_path=<span class="syntax-string">'contrast_a_minus_b'</span>,
+           cmap=<span class="syntax-string">'RdBu_r'</span>,
+           limits=[<span>-0.3</span>, <span>0.3</span>])</code></pre>
+
+                <div class="note">
+                    <strong>Statistical note:</strong> Visualization should be accompanied by appropriate statistical testing. The contrast visualization highlights spatial patterns but does not indicate statistical significance.
+                </div>
+            </div>
+
+            <h2>Troubleshooting</h2>
+
+            <h3>Common Issues</h3>
+
+            <div class="warning">
+                <strong>Issue:</strong> Regions not colored in output visualization<br><br>
+                <strong>Solution:</strong> Verify region name format. For the <code>aparc</code> atlas, names must follow <code>ctx-{lh|rh}-{region}_</code> format with trailing underscore.
+            </div>
+
+            <div class="warning">
+                <strong>Issue:</strong> Color range does not reflect data variation<br><br>
+                <strong>Solution:</strong> Check color limit specification. Ensure limits encompass your data range or use automatic limits by omitting the <code>limits</code> parameter.
+            </div>
+
+            <div class="warning">
+                <strong>Issue:</strong> Module import error<br><br>
+                <strong>Solution:</strong> Verify package installation: <code>uv pip install autocleaneeg-brainplot</code> or <code>uv pip install -e .</code> for development installation.
+            </div>
+
+            <h2>Best Practices</h2>
+
+            <h3>Recommendations</h3>
+            <ul>
+                <li>Use consistent color limits across related visualizations</li>
+                <li>Select colormaps appropriate for data type (sequential vs. diverging)</li>
+                <li>Retain SVG format for publication (scalable vector graphics)</li>
+                <li>Document colormap and scaling choices in methods sections</li>
+                <li>Use perceptually uniform colormaps (e.g., viridis) for accessibility</li>
+            </ul>
+
+            <h3>Avoid</h3>
+            <ul>
+                <li>Jet colormap (perceptually non-uniform, not colorblind-accessible)</li>
+                <li>Comparing visualizations with different color scales</li>
+                <li>Diverging colormaps for strictly unidirectional data</li>
+                <li>Converting SVG to raster formats unnecessarily</li>
+            </ul>
+
+            <h2>References and Resources</h2>
+
+            <div class="lead">
+                <p><strong>Original MATLAB implementation:</strong><br>
+                Lucas, A., & Davis, K. A. (2023). Simple-Brain-Plot: A python library for visualizing volumetric brain data. Zenodo. <a href="https://doi.org/10.5281/zenodo.8083548" target="_blank">https://doi.org/10.5281/zenodo.8083548</a></p>
+
+                <p><strong>Package documentation:</strong> README.md and API reference</p>
+
+                <p><strong>Sample data:</strong> <code>sample_data/</code> directory contains example datasets</p>
+
+                <p><strong>Test scripts:</strong> <code>tests/</code> directory provides additional usage examples</p>
+            </div>
+
         </div>
 
-        <h2>Conclusion</h2>
-        <p>
-            By rethinking the problem from "how do we render 3D brain meshes quickly?" to "how do we color-code 
-            pre-drawn brain regions?", we achieved a massive performance improvement. The SVG-based approach is:
-        </p>
-        <ul>
-            <li>✅ <strong>7,000x faster</strong> than initial Nilearn implementation</li>
-            <li>✅ <strong>Simple to use</strong> - just pass regions and values</li>
-            <li>✅ <strong>Production-ready</strong> - packaged for PyPI distribution</li>
-            <li>✅ <strong>Well-documented</strong> - comprehensive examples and templates</li>
-        </ul>
-        <p>
-            Sometimes the best optimization is choosing the right tool for the job. For 2D brain visualizations, 
-            SVG manipulation beats 3D rendering every time.
-        </p>
-
-        <div class="footer">
-            <p>
-                <strong>Package:</strong> <a href="https://github.com/autocleaneeg/autocleaneeg-brainplot">autocleaneeg-brainplot</a><br>
-                <strong>Original MATLAB Library:</strong> <a href="https://github.com/dutchconnectomelab/Simple-Brain-Plot">Simple-Brain-Plot</a> by Alfredo Lucas & Kathryn A. Davis<br>
-                <strong>Python Port:</strong> AutoCleanEEG Team (2024)
-            </p>
-        </div>
+        <footer>
+            <p><strong>autocleaneeg-brainplot</strong></p>
+            <p>Python port of Simple-Brain-Plot | <a href="https://github.com/dutchconnectomelab/Simple-Brain-Plot" target="_blank">Original MATLAB Repository</a></p>
+            <p style="margin-top: 15px; opacity: 0.8;">MIT License | For research and educational use</p>
+        </footer>
     </div>
 </body>
 </html>

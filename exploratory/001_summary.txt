@@ -1,6 +1,0 @@
-Epochs: 66
-Channels: 68
-Time points: 2700
-Sample rate: 250.0 Hz
-Duration per epoch: 10.80s
-Amplitude range: [-5.36e-10, 6.23e-10] pA·m²

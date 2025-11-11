@@ -1,6 +1,0 @@
-PSD shape: (66, 68, 40)
-Frequency range: 1.0-40.0 Hz
-Frequency resolution: 1.00 Hz
-Total power positive: True
-Power stable: False
-Log-power smooth: True

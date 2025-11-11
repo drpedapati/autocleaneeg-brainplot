@@ -9,6 +9,8 @@
 *.pickle
 *.feather
 *.parquet
+# Exception: small sample data
+!sample_data/*.parquet
 *.arrow
 
 # Large binary files
@@ -82,8 +84,8 @@ build/
 *.svg
 *.eps
 # Exception: SVG templates in package
-!autocleaneeg_brainplot_package/**/*.svg
-!autocleaneeg_brainplot_package/autocleaneeg_brainplot/atlases/*.svg
+!autocleaneeg_brainplot/atlases/*.svg
+!templates/*.svg
 
 # Model files
 *.pt
@@ -100,19 +102,24 @@ exploratory/*/output/
 exploratory/*/results/
 exploratory/*/plots/
 exploratory/*/figures/
+test_output/
+test_alpha_psd/
+tutorial/*/output/
 
 # CSV/TSV data files (often large)
 *.csv
 *.tsv
 *.xlsx
 *.xls
-# Exception: small metadata CSVs in exploratory
-!exploratory/*_channels.csv
-!exploratory/*_metadata.csv
-!exploratory/*_atlas_reference.csv
-!exploratory/*_sample.csv
+# Exception: small sample data
+!sample_data/*.csv
 exploratory/.cache/
 
 # Cloned repositories
 Simple-Brain-Plot/
 exploratory/simple_brain_plot/
+
+# Archive directory (development history)
+archive/
+
+claude.md
